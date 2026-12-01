@@ -1,0 +1,32 @@
+M-Instrument
+Copyright 2026 ibrohim-xalilov
+
+This product's source code is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+The repository contains no third-party samples or model weights.
+desktop/scripts/fetch-assets.mjs downloads them separately, and each keeps its
+own license:
+
+- Salamander Grand Piano V3, by Alexander Holm. CC-BY 3.0.
+  https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+- VS Chamber Orchestra 2 Community Edition, by Versilian Studios (Sam Gossner). CC0.
+  https://github.com/sgossner/VSCO-2-CE
+- Salamander Drumkit v1, by Alexander Holm. CC-BY-SA 3.0.
+  The fetch script installs a reduced copy (fewer round-robin samples per
+  group). That copy is under the same license.
+- High-resolution Piano Transcription with Pedals, by Qiuqiang Kong et al.
+  (ByteDance). The model weights are CC-BY 4.0. The ONNX conversion is in
+  tools/models.
+  https://github.com/bytedance/piano_transcription
+- Demucs v4 (htdemucs), by Meta Platforms, Inc. MIT.
+  https://github.com/facebookresearch/demucs
+- Basic Pitch, by Spotify AB. Apache 2.0.
+  https://github.com/spotify/basic-pitch
+
+These source files contain algorithms ported from other projects:
+
+- desktop/src-tauri/src/pyin.rs: pYIN, ported from librosa (ISC License,
+  Copyright (c) 2013--2023, librosa development team).
+- desktop/src-tauri/src/basic_pitch.rs: note post-processing, ported from
+  basic-pitch (Apache 2.0, Copyright Spotify AB).

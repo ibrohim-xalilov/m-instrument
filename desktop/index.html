@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M-Instrument</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">M</span>
+        <div>
+          <h1>M-Instrument</h1>
+          <p class="sub">Rust sintezator · tajriba</p>
+        </div>
+      </div>
+      <div class="audio-bar">
+        <div id="status" class="status">Audio ulanmoqda…</div>
+        <button id="mode-btn" class="mode" title="Exclusive: eng past kechikish, lekin boshqa dasturlar ovozi o'chadi">…</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="group">
+        <h2>Asbob</h2>
+        <div id="instruments" class="seg seg3">
+          <button data-inst="1" title="Pianinoning fizik modeli — ovoz noldan hosil qilinadi">Piano</button>
+          <button data-inst="2" title="Salamander Grand Piano — haqiqiy royaldan yozilgan namunalar">Grand</button>
+          <button data-inst="0" title="Oddiy sintezator">Synth</button>
+        </div>
+        <div class="synth-only">
+          <h2>To'lqin</h2>
+          <div id="waveforms" class="seg">
+            <button data-wave="0">Sine</button>
+            <button data-wave="1">Square</button>
+            <button data-wave="2">Saw</button>
+            <button data-wave="3">Triangle</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2 class="synth-only">Envelope</h2>
+        <div class="knobs synth-only" id="env"></div>
+        <h2 class="piano-only">Pianino</h2>
+        <div class="knobs piano-only" id="piano"></div>
+        <h2 class="grand-only">Salamander Grand Piano</h2>
+        <div class="grand-only grand-info">
+          <div id="bank-status" class="bank-status">Tekshirilmoqda…</div>
+          <div class="credit">
+            Yamaha C5 royali namunalari · muallif Alexander Holm ·
+            <span title="https://creativecommons.org/licenses/by/3.0/">CC-BY 3.0</span>
+          </div>
+          <div id="strings-status" class="bank-status small">Torli cholg'ular: tekshirilmoqda…</div>
+          <div class="credit">Torli cholg'ular: VS Chamber Orchestra CE (Versilian Studios) · CC0</div>
+          <div class="credit">
+            Baraban: Salamander Drumkit · Alexander Holm ·
+            <span title="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA 3.0</span>
+          </div>
+          <div class="credit">Audio → nota modeli: Qiuqiang Kong va boshq. (ByteDance) · CC-BY 4.0</div>
+          <div class="credit">Qismlarga ajratish: Demucs v4 (Meta) · MIT · Nota ajratish: Basic Pitch (Spotify) · Apache 2.0</div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Ovoz</h2>
+        <div class="knobs synth-only" id="filter"></div>
+        <div class="knobs" id="common"></div>
+      </div>
+    </section>
+
+    <section class="midi-bar">
+      <label class="file-btn" title="MIDI faylni ochish (.mid)">
+        MIDI ochish
+        <input id="midi-file" type="file" accept=".mid,.midi" hidden />
+      </label>
+      <button
+        id="tx-btn"
+        title="Solo pianino yozuvidan (WAV, MP3, FLAC, OGG) notalarni ajratib olish.&#10;Model: High-resolution Piano Transcription with Pedals — Qiuqiang Kong va boshq. (ByteDance), CC-BY 4.0"
+      >
+        Audio → nota
+      </button>
+      <button id="tx-save" hidden title="Transkripsiya natijasini .mid fayl qilib saqlash">Saqlash (.mid)</button>
+      <span id="midi-name" class="midi-name">Fayl tanlanmagan</span>
+      <select id="midi-channels" class="midi-channels" hidden title="Qanday chalinadi">
+        <option value="orchestra">Orkestr: har kanal o'z cholg'usida</option>
+        <option value="all">Barcha kanallar tanlangan asbobda</option>
+        <option value="piano">Faqat pianino kanallari</option>
+      </select>
+      <div id="midi-chips" class="stem-toggles" hidden></div>
+      <button id="midi-play" disabled>▶ Chalish</button>
+      <div class="midi-progress"><i id="midi-bar"></i></div>
+      <span id="midi-time" class="midi-time">0:00 / 0:00</span>
+    </section>
+
+    <section class="midi-bar sep-bar">
+      <button
+        id="sep-btn"
+        title="Qo'shiqni 4 qismga ajratish: baraban, bas, boshqa cholg'ular, vokal.&#10;Model: Demucs v4 (htdemucs) — Meta, MIT"
+      >
+        Qo'shiqni ajratish
+      </button>
+      <span id="sep-name" class="midi-name">Ajratilmagan</span>
+      <div id="stem-toggles" class="stem-toggles" hidden>
+        <button data-i="0" class="active" title="Bosish — yoqish/o'chirish, ikki marta — faqat shu qism">Baraban</button>
+        <button data-i="1" class="active" title="Bosish — yoqish/o'chirish, ikki marta — faqat shu qism">Bas</button>
+        <button data-i="2" class="active" title="Bosish — yoqish/o'chirish, ikki marta — faqat shu qism">Boshqa</button>
+        <button data-i="3" class="active" title="Bosish — yoqish/o'chirish, ikki marta — faqat shu qism">Vokal</button>
+      </div>
+      <button id="sep-play" disabled>▶ Tinglash</button>
+      <div id="sep-progress" class="midi-progress seekable"><i id="sep-bar"></i></div>
+      <span id="sep-time" class="midi-time"></span>
+      <button id="sep-save" hidden title="4 ta qismni WAV fayl qilib saqlash">Saqlash (WAV)</button>
+      <div id="stem-tx" class="stem-tx" hidden>
+        <select id="stem-tx-src" class="midi-channels" title="Qaysi qismdan notalar ajratiladi">
+          <option value="99">Hammasi (4 trek)</option>
+          <option value="2">Boshqa</option>
+          <option value="3">Vokal</option>
+          <option value="1">Bas</option>
+          <option value="0">Baraban</option>
+        </select>
+        <button
+          id="stem-tx-btn"
+          title="Notalarni ajratib, MIDI pleyerga yuklash.&#10;Boshqa — Spotify Basic Pitch (Apache 2.0)&#10;Vokal, bas — pYIN + onset detektori&#10;Baraban — NMF: kick / snare / hi-hat"
+        >
+          → nota
+        </button>
+      </div>
+    </section>
+
+    <section class="keys-wrap">
+      <div class="octave">
+        <button id="oct-down" title="Oktava pastga (←)">−</button>
+        <span>Oktava <b id="oct-label">4</b></span>
+        <button id="oct-up" title="Oktava yuqoriga (→)">+</button>
+        <span id="pedal" class="pedal" title="Sustain pedal — Space">Pedal</span>
+        <span class="hint">Z–/ va Q–] qatorlari · Space pedal · ← → oktava · Esc hammasini o'chirish</span>
+      </div>
+      <div id="keyboard" class="keyboard"></div>
+    </section>
+  </body>
+</html>

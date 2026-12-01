@@ -1,0 +1,6 @@
+# Android versiyasi hali tayyor emas (faqat shablon)
+/android/
+
+# OS / editor
+.DS_Store
+Thumbs.db
